@@ -1,0 +1,52 @@
+import {
+    ConflictException,
+    Inject,
+    Injectable,
+    UnprocessableEntityException,
+} from '@nestjs/common';
+
+import { StudentsService } from '../students/students.service';
+import type { CreateInternshipDto } from './dto/create-internship.dto';
+import { INTERNSHIPS_REPOSITORY } from './repository/internships.repository.interface';
+import type { InternshipsRepository } from './repository/internships.repository.interface';
+
+@Injectable()
+export class InternshipsService {
+    constructor(
+        @Inject(INTERNSHIPS_REPOSITORY)
+        private readonly repository: InternshipsRepository,
+        private readonly studentsService: StudentsService,
+    ) {}
+
+    async create(data: CreateInternshipDto) {
+        // RN01: lanza 404 si la matrícula no existe
+        const student = await this.studentsService.findByEnrollment(data.matricula);
+
+        // RN02
+        if (student.estado !== 'ACTIVO') {
+            throw new UnprocessableEntityException(
+                `El estudiante debe estar ACTIVO (estado actual: ${student.estado})`,
+            );
+        }
+        // RN03
+        if (student.semestre < 5) {
+            throw new UnprocessableEntityException(
+                'El estudiante debe cursar quinto semestre o superior',
+            );
+        }
+        // RN04
+        if (student.promedio < 80) {
+            throw new UnprocessableEntityException(
+                'El estudiante debe tener un promedio igual o superior a 80',
+            );
+        }
+        // RN07
+        if (await this.repository.hasOpenApplication(data.matricula)) {
+            throw new ConflictException(
+                'Ya existe una solicitud PENDIENTE o APROBADA para esta matrícula',
+            );
+        }
+
+        return this.repository.create(data);
+    }
+}

@@ -105,6 +105,17 @@ export class StudentsService {
         return this.repository.FindActive();
     }
 
+    // Buscar estudiante por matrícula (lo usa el módulo internships)
+    async findByEnrollment(matricula: string): Promise<student> {
+        const student = await this.repository.findByEnrollment(matricula);
+
+        if (!student) {
+            throw new NotFoundException(`No existe un estudiante con matrícula ${matricula}`);
+        }
+
+        return student;
+    }
+
     // Validar matrícula
     async validateEnrollment(matricula: string) {
 
