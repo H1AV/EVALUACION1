@@ -1,0 +1,10 @@
+# Variables de entorno (contraseñas)
+.env
+
+# Dependencias y compilados
+**/node_modules/
+**/dist/
+*.tsbuildinfo
+
+# Guía local, no se sube
+GUIA_UNICONNECT.txt
