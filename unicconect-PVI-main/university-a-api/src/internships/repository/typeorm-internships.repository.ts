@@ -25,4 +25,21 @@ export class TypeOrmInternshipsRepository implements InternshipsRepository {
             estado: In([EstadoSolicitud.PENDIENTE, EstadoSolicitud.APROBADA]),
         });
     }
+
+    findAll(): Promise<InternshipApplication[]> {
+        return this.repository.find({ order: { id: 'ASC' } });
+    }
+
+    findById(id: number): Promise<InternshipApplication | null> {
+        return this.repository.findOneBy({ id });
+    }
+
+    findByMatricula(matricula: string): Promise<InternshipApplication[]> {
+        return this.repository.find({ where: { matricula }, order: { id: 'ASC' } });
+    }
+
+    async updateStatus(id: number, estado: EstadoSolicitud): Promise<InternshipApplication | null> {
+        await this.repository.update(id, { estado });
+        return this.findById(id);
+    }
 }

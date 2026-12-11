@@ -1,0 +1,349 @@
+{
+  "info": {
+    "name": "UniConnect - Examen",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Creación de alumnos",
+      "item": [
+        {
+          "name": "Alumno UA-2026-001",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/students",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Carlos\",\n  \"apellidos\": \"Perez\",\n  \"matricula\": \"UA-2026-001\",\n  \"carrera\": \"Ingeniería de Sistemas\",\n  \"semestre\": 7,\n  \"promedio\": 85,\n  \"email\": \"ua1@example.com\",\n  \"documento\": \"20000001\",\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alumno UA-2026-002",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/students",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Maria\",\n  \"apellidos\": \"Lopez\",\n  \"matricula\": \"UA-2026-002\",\n  \"carrera\": \"Ingeniería de Sistemas\",\n  \"semestre\": 5,\n  \"promedio\": 92,\n  \"email\": \"ua2@example.com\",\n  \"documento\": \"20000002\",\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alumno UA-2026-003",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/students",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Luis\",\n  \"apellidos\": \"Rojas\",\n  \"matricula\": \"UA-2026-003\",\n  \"carrera\": \"Ingeniería de Sistemas\",\n  \"semestre\": 3,\n  \"promedio\": 76,\n  \"email\": \"ua3@example.com\",\n  \"documento\": \"20000003\",\n  \"estado\": \"INACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alumno UA-2026-004",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/students",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Ana\",\n  \"apellidos\": \"Vargas\",\n  \"matricula\": \"UA-2026-004\",\n  \"carrera\": \"Ingeniería de Sistemas\",\n  \"semestre\": 10,\n  \"promedio\": 88,\n  \"email\": \"ua4@example.com\",\n  \"documento\": \"20000004\",\n  \"estado\": \"GRADUADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CASOS DE PRUEBAS",
+      "item": [
+        {
+          "name": "CP01 (201)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/internships",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricula\": \"UA-2026-001\",\n  \"empresa\": \"Soluciones Tecnologicas SCZ\",\n  \"area\": \"Desarrollo de Software\",\n  \"horas\": 240,\n  \"modalidad\": \"HIBRIDA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP02 (201)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/internships",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricula\": \"UA-2026-002\",\n  \"empresa\": \"Soluciones Tecnologicas SCZ\",\n  \"area\": \"Desarrollo de Software\",\n  \"horas\": 180,\n  \"modalidad\": \"HIBRIDA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP03 (422)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/internships",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricula\": \"UA-2026-003\",\n  \"empresa\": \"Soluciones Tecnologicas SCZ\",\n  \"area\": \"Desarrollo de Software\",\n  \"horas\": 240,\n  \"modalidad\": \"HIBRIDA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP04 (422)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/internships",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricula\": \"UA-2026-004\",\n  \"empresa\": \"Soluciones Tecnologicas SCZ\",\n  \"area\": \"Desarrollo de Software\",\n  \"horas\": 240,\n  \"modalidad\": \"HIBRIDA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP05 (404)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/internships",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricula\": \"UA-9999-999\",\n  \"empresa\": \"Soluciones Tecnologicas SCZ\",\n  \"area\": \"Desarrollo de Software\",\n  \"horas\": 240,\n  \"modalidad\": \"HIBRIDA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP06 (400)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/internships",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricula\": \"UA-2026-001\",\n  \"empresa\": \"Soluciones Tecnologicas SCZ\",\n  \"area\": \"Desarrollo de Software\",\n  \"horas\": 80,\n  \"modalidad\": \"HIBRIDA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP07  (409)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3001/api/internships",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matricula\": \"UA-2026-001\",\n  \"empresa\": \"Soluciones Tecnologicas SCZ\",\n  \"area\": \"Desarrollo de Software\",\n  \"horas\": 240,\n  \"modalidad\": \"HIBRIDA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mas cosultas",
+      "item": [
+        {
+          "name": "CP08 listar (200)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3001/api/internships",
+            "header": []
+          }
+        },
+        {
+          "name": "CP09 (200)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3001/api/internships/1",
+            "header": []
+          }
+        },
+        {
+          "name": "CP10 (200)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3001/api/internships/student/UA-2026-001",
+            "header": []
+          }
+        },
+        {
+          "name": "CP09 (200)",
+          "request": {
+            "method": "PATCH",
+            "url": "http://localhost:3001/api/internships/1/status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP10 (409)",
+          "request": {
+            "method": "PATCH",
+            "url": "http://localhost:3001/api/internships/1/status",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"RECHAZADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CP11 (404)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3001/api/internships/999",
+            "header": []
+          }
+        },
+        {
+          "name": "CP12 (200)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3001/api/internships",
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}
